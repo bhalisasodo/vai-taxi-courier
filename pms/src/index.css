@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Brand Colors - Sleek Premium Blue/Indigo palette */
+  --color-primary: 226, 71%, 40%;    /* HSL */
+  --color-primary-light: 226, 71%, 50%;
+  --color-primary-dark: 226, 71%, 30%;
+  
+  --color-accent: 280, 80%, 55%;
+  --color-success: 142, 71%, 45%;
+  --color-warning: 38, 92%, 50%;
+  --color-danger: 348, 83%, 47%;
+
+  /* Neutral palette */
+  --color-surface-base: 0, 0%, 100%;
+  --color-surface-elevated: 210, 20%, 98%;
+  --color-text-main: 222, 47%, 11%;
+  --color-text-muted: 215, 16%, 47%;
+  
+  --color-border: 214, 32%, 91%;
+
+  /* Layout Variables */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 20px -5px hsl(var(--color-primary) / 0.3);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+      /* Dark mode overrides */
+      --color-surface-base: 222, 47%, 11%;
+      --color-surface-elevated: 217, 33%, 17%;
+      --color-text-main: 210, 40%, 98%;
+      --color-text-muted: 215, 20%, 65%;
+      --color-border: 217, 33%, 25%;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: hsl(var(--color-surface-base));
+  color: hsl(var(--color-text-main));
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* Utilities */
+.glass-panel {
+  background: hsla(var(--color-surface-elevated), 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid hsla(var(--color-border), 0.5);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-lg);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-normal);
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, hsl(var(--color-primary)), hsl(var(--color-primary-light)));
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Animations */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-slide {
+  animation: fadeSlideIn 0.4s ease-out forwards;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, hsl(var(--color-primary-light)), hsl(var(--color-accent)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Receipt Sheet Styles (screen preview) ───────────────────── */
+.receipt-sheet {
+  background: #ffffff;
+  color: #111111;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px dashed #cccccc;
+}
+
+.receipt-header {
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.receipt-logo {
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #1a1a2e;
+}
+
+.receipt-tagline {
+  font-size: 0.7rem;
+  color: #555;
+  margin-top: 0.2rem;
+}
+
+.receipt-divider {
+  border: none;
+  border-top: 1px dashed #bbb;
+  margin: 0.65rem 0;
+}
+
+.receipt-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.receipt-tracking-block {
+  flex: 1;
+}
+
+.receipt-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.2rem;
+}
+
+.receipt-tracking-number {
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #1a1a2e;
+  word-break: break-all;
+}
+
+.receipt-status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background: #eef2ff;
+  color: #3730a3;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-top: 0.3rem;
+}
+
+.receipt-qr-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.receipt-qr {
+  width: 80px;
+  height: 80px;
+  image-rendering: pixelated;
+}
+
+.receipt-qr-placeholder {
+  width: 80px;
+  height: 80px;
+  border: 1px dashed #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: #999;
+}
+
+.receipt-qr-caption {
+  font-size: 0.6rem;
+  color: #888;
+}
+
+.receipt-parties {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.receipt-party {
+  flex: 1;
+}
+
+.receipt-party-arrow {
+  padding-top: 1.2rem;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.receipt-party-name {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #111;
+}
+
+.receipt-party-phone,
+.receipt-party-office {
+  font-size: 0.72rem;
+  color: #555;
+}
+
+.receipt-details-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.receipt-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.receipt-detail-value {
+  font-weight: 600;
+  text-align: right;
+  color: #222;
+  max-width: 55%;
+  word-break: break-word;
+}
+
+.receipt-pricing {
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+.receipt-price-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+
+.receipt-price-total {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #1a1a2e;
+  letter-spacing: 0.02em;
+}
+
+.receipt-footer {
+  text-align: center;
+  font-size: 0.65rem;
+  color: #888;
+  line-height: 1.6;
+}
+
+/* ── @media print — show only .receipt-sheet ─────────────────── */
+@media print {
+  /* Hide everything by default */
+  body > * {
+    display: none !important;
+  }
+
+  /* Show the receipt portal when printing */
+  #receipt-print-root {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+  }
+
+  /* Make the receipt sheet fill the page cleanly */
+  .receipt-sheet {
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 1cm 1.5cm !important;
+    font-size: 10pt !important;
+    width: 80mm;
+    margin: 0 auto;
+    page-break-inside: avoid;
+  }
+
+  /* Hide modal chrome; only print the sheet */
+  #receipt-modal-backdrop > div > div:first-child,
+  #receipt-modal-backdrop > div > div:last-child {
+    display: none !important;
+  }
+
+  #receipt-modal-backdrop {
+    position: static !important;
+    background: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+
+  #receipt-modal-backdrop > div {
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+    max-width: 80mm !important;
+    margin: 0 auto !important;
+  }
+
+  #receipt-modal-backdrop > div > div:nth-child(2) {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+}
+
